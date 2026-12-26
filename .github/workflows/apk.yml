@@ -12,7 +12,7 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.9'
-      - run: unzip LifeReboot.zip && cd LifeReboot && gradle assembleDebug
+      - run: unzip LifeReboot.zip && cd LifeReboot && sed -i 's/Modifier.align(Alignment.CenterHorizontally)/Modifier.fillMaxWidth()/' app/src/main/java/com/lifereboot/MainActivity.kt && gradle assembleDebug
       - uses: actions/upload-artifact@v4
         with:
           name: LifeReboot-apk
